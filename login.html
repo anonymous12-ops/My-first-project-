@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    background-color: #6db95c;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-box {
+    background-color: white;
+    width: 360px;
+    padding: 45px 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    text-align: center;
+  }
+
+  input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: none;
+    outline: none;
+    background-color: #f2f2f2;
+    font-size: 14px;
+    color: #555;
+  }
+
+  button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background-color: #4caf50;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  button:hover {
+    background-color: #43a047;
+  }
+
+  .register {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+  }
+
+  .register a {
+    color: #4caf50;
+    text-decoration: none;
+  }
+
+  #message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <div class="login-box">
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="username" required>
+      <input type="password" id="password" placeholder="password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p id="message"></p>
+    <p class="register">Not registered? <a href="#">Create an account</a></p>
+  </div>
+
+<script>
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    let msg = document.getElementById("message");
+
+    // Change these to any username / password you want
+    let correctUser = "admin";
+    let correctPass = "1234";
+
+    if (user === correctUser && pass === correctPass) {
+      msg.style.color = "green";
+      msg.textContent = "Login Successful! Welcome " + user;
+    } else {
+      msg.style.color = "red";
+      msg.textContent = "Wrong username or password, try again";
+    }
+  });
+</script>
+
+</body>
+</html>
